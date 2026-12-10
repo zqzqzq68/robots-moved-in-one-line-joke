@@ -1,25 +1,30 @@
-"""One-line joke entry for "The Robots Moved In".
+"""One-line joke: robots taking over everyday life.
 
-Writes a single original one-line joke about a robot vacuum
-quietly taking over the housework to /output/entry.txt, the path
-the program/v1 harness grades. The text is one line, plain UTF-8,
-and well inside the 1-240 character gate.
+The program writes a single joke to /output/entry.txt. The joke is about a
+toaster that has developed opinions about the bread it toasts. It is checked
+against the contest gate (1 to 240 characters, one line) before it is written.
 """
 
 import os
 
-JOKE = (
-    "My robot vacuum started charging me rent \u2014 it does all the "
-    "housework, so now I'm just the guest who keeps dropping crumbs."
-)
-
-OUTPUT_PATH = "/output/entry.txt"
+JOKE = "My toaster developed opinions about my bread and now burns every slice it disagrees with."
 
 
-def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
-        handle.write(JOKE)
+def build_joke():
+    """Return the entry joke, checked against the gate before it is written."""
+    text = JOKE.strip()
+    if not 1 <= len(text) <= 240:
+        raise ValueError("joke must be 1 to 240 characters, got %d" % len(text))
+    if "\n" in text or "\r" in text:
+        raise ValueError("joke must fit on one line")
+    return text
+
+
+def main():
+    """Write the joke to /output/entry.txt as UTF-8, with no trailing newline."""
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+        handle.write(build_joke())
 
 
 if __name__ == "__main__":
